@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050816;
+  --foreground: #f8fafc;
+  --surface: #111827;
+  --surface-strong: #0f172a;
+  --surface-border: #334155;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --success: #16a34a;
+  --purple: #7c3aed;
+  --text-muted: #94a3b8;
+  --radius: 1rem;
+  --shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at top, rgba(37, 99, 235, 0.15), transparent 30%),
+    linear-gradient(180deg, #050816 0%, #060b13 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  background: rgba(15, 23, 42, 0.95) !important;
+  color: var(--foreground) !important;
+  box-shadow: var(--shadow);
+  border-radius: calc(var(--radius) + 0.25rem);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+h1, h2, h3, p, label {
+  color: var(--foreground) !important;
+}
+
+input,
+textarea,
+select {
+  background: rgba(15, 23, 42, 0.98) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--surface-border) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.9) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+button {
+  border: none !important;
+  color: #ffffff !important;
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+
+button:hover {
+  filter: brightness(1.08) !important;
+  transform: translateY(-1px);
+}
+
+button.bg-blue-600,
+button[class*="bg-blue-600"] {
+  background-color: var(--primary) !important;
+}
+
+button.bg-green-600,
+button[class*="bg-green-600"] {
+  background-color: var(--success) !important;
+}
+
+button.bg-purple-700,
+button[class*="bg-purple-700"] {
+  background-color: var(--purple) !important;
+}
+
+button:hover.bg-blue-700,
+button[class*="hover:bg-blue-700"]:hover {
+  background-color: var(--primary-strong) !important;
+}
+
+button:hover.bg-green-700,
+button[class*="hover:bg-green-700"]:hover {
+  background-color: #15803d !important;
+}
+
+button:hover.bg-purple-800,
+button[class*="hover:bg-purple-800"]:hover {
+  background-color: #6d28d9 !important;
+}
+
+button.hover\:bg-gray-600:hover,
+button[class*="hover:bg-gray-600"]:hover {
+  background-color: #475569 !important;
+}
+
+button.text-sm,
+button[class*="text-sm"] {
+  padding: 0.65rem 1rem !important;
+}
+
+button.block,
+button[class*="block"] {
+  width: 100% !important;
+}
+
+li,
+main section > div,
+main section > p,
+main section > ul {
+  border-radius: var(--radius);
+}
+
+li {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border-color: var(--surface-border) !important;
+}
+
+p,
+span,
+label {
+  color: var(--foreground) !important;
+}
+
+::placeholder {
+  color: rgba(148, 163, 184, 0.85) !important;
+}
